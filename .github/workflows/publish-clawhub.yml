@@ -19,7 +19,7 @@ permissions:
 jobs:
   dry-run:
     if: github.event_name == 'pull_request'
-    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@87ca030c30f3cfb78ab15c8e66b5ff1469c8f9c8 # v0.23.3
     with:
       owner: alexfengrui
       skill_path: distributions/clawhub/gq-readiness-free
@@ -27,7 +27,7 @@ jobs:
 
   publish:
     if: vars.CLAWHUB_INITIAL_RELEASE_DONE == 'true' && (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/gq-readiness-free-v'))
-    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@87ca030c30f3cfb78ab15c8e66b5ff1469c8f9c8 # v0.23.3
     with:
       owner: alexfengrui
       skill_path: distributions/clawhub/gq-readiness-free
