@@ -1,6 +1,6 @@
 # 九启 AI Skills
 
-状态：`public_source`。这是“九启高企免费自测”的公开技能源码目录，仓库地址为 <https://github.com/alexfengrui/jiuqi-ai-skills>。当前只公开 `main` 首版；未创建发布标签、未配置平台发布凭据，也未触发任何平台上传或发布。
+状态：`tagged_release_source`。这是“九启高企免费自测”的公开技能源码目录，仓库地址为 <https://github.com/alexfengrui/jiuqi-ai-skills>。首个正式版本固定为 `gq-readiness-free-v0.1.0`；未配置平台发布凭据，也未触发任何平台上传或发布。
 
 ## 这套目录解决什么
 
