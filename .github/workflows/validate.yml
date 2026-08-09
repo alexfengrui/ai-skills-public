@@ -1,0 +1,23 @@
+name: Validate catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check generated platform directories
+        run: python tools/build_distributions.py --check
+      - name: Build deterministic release candidates
+        run: python tools/build_distributions.py --output "$RUNNER_TEMP/gq-skill-release"

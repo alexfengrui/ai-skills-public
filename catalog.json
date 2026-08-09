@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "public_source",
+  "repository": {
+    "owner": "alexfengrui",
+    "name": "jiuqi-ai-skills",
+    "url": "https://github.com/alexfengrui/jiuqi-ai-skills",
+    "default_branch": "main",
+    "created": true,
+    "pushed": true
+  },
+  "source_of_truth": "skills/gq-readiness-free/SKILL.md",
+  "skill": {
+    "name": "gq-readiness-free",
+    "display_name": "九启高企免费自测",
+    "version": "0.1.0"
+  },
+  "rights": {
+    "public_wrapper_license": "MIT-0",
+    "core_product_license": "Proprietary",
+    "core_source_included": false,
+    "rule_engine_included": false,
+    "customer_data_included": false
+  },
+  "platforms": {
+    "github": {
+      "campaign": "github-gq-free-v1",
+      "path": "skills/gq-readiness-free",
+      "release_mode": "tagged_source"
+    },
+    "skillhub": {
+      "campaign": "skillhub-gq-free-v1",
+      "path": "distributions/skillhub/gq-readiness-free",
+      "release_mode": "tagged_zip_then_controlled_platform_update"
+    },
+    "meyo": {
+      "campaign": "meyo-gq-free-v1",
+      "path": "distributions/meyo/gq-readiness-free",
+      "release_mode": "tagged_zip_then_controlled_platform_update"
+    },
+    "clawhub": {
+      "campaign": "clawhub-gq-free-v1",
+      "path": "distributions/clawhub/gq-readiness-free",
+      "release_mode": "manual_seed_then_official_github_action_for_patch_updates"
+    },
+    "openai": {
+      "campaign": "openai-gq-free-v1",
+      "path": "distributions/openai",
+      "release_mode": "tagged_zip_then_separate_submission_gate"
+    }
+  },
+  "openai_manifest": {
+    "name": "jiuqi-gq-readiness-free",
+    "version": "0.1.0",
+    "description": "引导企业免费完成高新技术企业申报准备度自测",
+    "license": "MIT-0",
+    "keywords": ["高企", "企业服务", "免费自测"],
+    "skills": "./skills/",
+    "author": {
+      "name": "苏州九启企业管理咨询有限公司",
+      "email": "75410638@qq.com",
+      "url": "https://051297.com/"
+    },
+    "interface": {
+      "displayName": "九启高企免费自测",
+      "developerName": "九启咨询",
+      "shortDescription": "免费检查高企申报准备度",
+      "longDescription": "帮助企业找到九启高企申报免费自测入口，先匿名查看必要条件、评分风险和优先改进项，再自主决定是否留资获取完整报告或人工咨询。",
+      "category": "Productivity",
+      "websiteURL": "https://051297.com/",
+      "brandColor": "#075B68",
+      "defaultPrompt": [
+        "帮我做一次高企申报准备度免费自测",
+        "我想先看看企业申报高企还缺什么"
+      ]
+    }
+  },
+  "external_actions": {
+    "github_repository_created": true,
+    "public_main_pushed": true,
+    "private_monorepo_remote_changed": false,
+    "release_tag_pushed": false,
+    "github_secret_configured": false,
+    "platform_upload_performed": false,
+    "platform_publish_performed": false
+  }
+}

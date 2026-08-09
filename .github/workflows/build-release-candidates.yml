@@ -1,0 +1,29 @@
+name: Build release candidates
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "gq-readiness-free-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source and generated directories
+        run: python tools/build_distributions.py --check
+      - name: Build versioned candidates
+        run: python tools/build_distributions.py --output release-candidates
+      - name: Retain immutable candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: gq-readiness-free-${{ github.ref_name }}
+          path: release-candidates/
+          if-no-files-found: error

@@ -1,0 +1,30 @@
+{
+  "name": "jiuqi-gq-readiness-free",
+  "version": "0.1.0",
+  "description": "引导企业免费完成高新技术企业申报准备度自测",
+  "license": "MIT-0",
+  "keywords": [
+    "高企",
+    "企业服务",
+    "免费自测"
+  ],
+  "skills": "./skills/",
+  "author": {
+    "name": "苏州九启企业管理咨询有限公司",
+    "email": "75410638@qq.com",
+    "url": "https://051297.com/"
+  },
+  "interface": {
+    "displayName": "九启高企免费自测",
+    "developerName": "九启咨询",
+    "shortDescription": "免费检查高企申报准备度",
+    "longDescription": "帮助企业找到九启高企申报免费自测入口，先匿名查看必要条件、评分风险和优先改进项，再自主决定是否留资获取完整报告或人工咨询。",
+    "category": "Productivity",
+    "websiteURL": "https://051297.com/",
+    "brandColor": "#075B68",
+    "defaultPrompt": [
+      "帮我做一次高企申报准备度免费自测",
+      "我想先看看企业申报高企还缺什么"
+    ]
+  }
+}

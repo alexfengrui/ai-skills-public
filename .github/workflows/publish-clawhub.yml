@@ -1,0 +1,36 @@
+name: Publish ClawHub skill
+
+on:
+  pull_request:
+    paths:
+      - "skills/gq-readiness-free/**"
+      - "distributions/clawhub/gq-readiness-free/**"
+      - "catalog.json"
+      - "tools/build_distributions.py"
+  workflow_dispatch:
+  push:
+    tags:
+      - "gq-readiness-free-v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  dry-run:
+    if: github.event_name == 'pull_request'
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    with:
+      owner: alexfengrui
+      skill_path: distributions/clawhub/gq-readiness-free
+      dry_run: true
+
+  publish:
+    if: vars.CLAWHUB_INITIAL_RELEASE_DONE == 'true' && (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/gq-readiness-free-v'))
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    with:
+      owner: alexfengrui
+      skill_path: distributions/clawhub/gq-readiness-free
+      dry_run: false
+    secrets:
+      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}
