@@ -4,7 +4,7 @@
 
 ## 这套目录解决什么
 
-本目录把“九启高企免费自测”的公开薄入口作为唯一母版维护，再确定性生成 SkillHub、Meyo、ClawHub 与 OpenAI 的平台候选。以后修改技能行为时，只改 `skills/gq-readiness-free/SKILL.md`，运行构建与校验后，由同一个 Git 标签生成各平台固定版本，避免多个本地副本逐渐不一致。
+本目录把“九启高企免费自测”的公开薄入口作为唯一母版维护，再确定性生成 SkillHub、Meyo、ClawHub、ModelScope、袋袋（ProFY）与 OpenAI 的平台候选。以后修改技能行为时，只改 `skills/gq-readiness-free/SKILL.md`，运行构建与校验后，由同一个 Git 标签生成各平台固定版本，避免多个本地副本逐渐不一致。
 
 公开技能只负责：
 
@@ -22,11 +22,13 @@ skills/gq-readiness-free/                 唯一人工维护的技能母版与�
 distributions/skillhub/                   由母版生成的 SkillHub 平台目录
 distributions/meyo/                       由母版生成的 Meyo 平台目录
 distributions/clawhub/                    由母版生成的 ClawHub 平台目录
+distributions/modelscope/                 由母版生成的 ModelScope 平台目录
+distributions/profy/                      由母版生成的袋袋（ProFY）平台目录
 distributions/openai/                     由母版生成的 OpenAI Skills-only Plugin
 tools/build_distributions.py              一致性检查与可复现 ZIP 构建
 .github/workflows/validate.yml            每次 PR 和 main 更新只做校验
 .github/workflows/build-release-candidates.yml
-                                           发布标签生成四个平台候选，不提交平台
+                                           发布标签生成六个平台候选，不提交平台
 .github/workflows/publish-clawhub.yml      PR 只 dry-run；手工或发布标签才允许发布
 ```
 
@@ -42,13 +44,13 @@ tools/build_distributions.py              一致性检查与可复现 ZIP 构建
 python3 tools/build_distributions.py --check
 ```
 
-在一个不存在的新目录生成四个固定 ZIP 和清单：
+在一个不存在的新目录生成六个固定 ZIP 和清单：
 
 ```bash
 python3 tools/build_distributions.py --output /tmp/gq-skill-release
 ```
 
-构建器会固定 ZIP 成员顺序、时间戳和权限。同一份源码重复构建应得到相同 SHA-256。SkillHub、Meyo 和 ClawHub 的 ZIP 根目录都只有 `SKILL.md`；OpenAI 候选保持 `.codex-plugin/plugin.json` 加一个 Skill 的结构。
+构建器会固定 ZIP 成员顺序、时间戳和权限。同一份源码重复构建应得到相同 SHA-256。SkillHub、Meyo、ClawHub、ModelScope 和袋袋（ProFY）的 ZIP 根目录都只有 `SKILL.md`；OpenAI 候选保持 `.codex-plugin/plugin.json` 加一个 Skill 的结构。
 
 ## GitHub 与平台更新原则
 
@@ -56,7 +58,8 @@ python3 tools/build_distributions.py --output /tmp/gq-skill-release
 
 - ClawHub：首个 `0.1.0` 仍按精确候选与一次性计划受控发布；公开与安装验证完成后，才设置仓库 Secret `CLAWHUB_TOKEN` 和变量 `CLAWHUB_INITIAL_RELEASE_DONE=true`，后续连续补丁标签可由官方 reusable workflow 自动更新；
 - SkillHub：当前 CLI 只接收目录或 ZIP，所以 Git 标签只生成候选，仍需受控执行平台“更新”；
-- Meyo、OpenAI：生成同一标签的候选，平台提交与审核分别留回执；
+- Meyo、ModelScope、OpenAI：生成同一标签的候选，平台提交与审核分别留回执；
+- 袋袋（ProFY）：个人技能安装优先使用独立活动码的锁定本地候选；当前 GitHub 导入界面只接受仓库 URL，未见路径、tag 或自动同步字段。创作者审核通过且新版本进入公开 Git 标签后，再以固定版本执行导入或更新，不把普通 push 当自动更新；
 - 直接从 GitHub 安装：必须固定 tag 或 commit，不使用漂移的 `main` 作为正式版本身份。
 
 GitHub 登录、ClawHub 登录、仓库关联和平台自动同步是不同状态，不能因为账号名称相同就视为已关联。首个市场条目、审核、公开可见和安装可用也仍是独立门禁。

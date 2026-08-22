@@ -12,7 +12,17 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "catalog.json"
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
-FLAT_PLATFORMS = ("skillhub", "meyo", "clawhub")
+FLAT_PLATFORMS = ("skillhub", "meyo", "clawhub", "modelscope", "profy")
+PRIVATE_CORE_FILES = {
+    "engagement.py", "policy_catalog.py", "reporting.py", "repository.py",
+    "scoring.py", "service.py",
+}
+PRIVATE_CORE_SIGNATURES = (
+    "CREATE TABLE IF NOT EXISTS sessions",
+    "GQ_READINESS_STORAGE_ROOT",
+    "def evaluate_scoring(",
+    "def build_full_report(",
+)
 
 
 def _read_manifest() -> dict[str, object]:
@@ -84,7 +94,21 @@ def _expected_distributions(
             source, manifest, "openai"
         ),
     }
+    _validate_public_payload(distributions)
     return distributions
+
+
+def _validate_public_payload(distributions: dict[str, dict[str, bytes]]) -> None:
+    for platform, files in distributions.items():
+        for relative, content in files.items():
+            if Path(relative).name in PRIVATE_CORE_FILES:
+                raise ValueError(f"{platform}: private core file is not distributable: {relative}")
+            text = content.decode("utf-8", errors="strict")
+            for signature in PRIVATE_CORE_SIGNATURES:
+                if signature in text:
+                    raise ValueError(
+                        f"{platform}: private core signature is not distributable: {signature}"
+                    )
 
 
 def _distribution_root(platform: str) -> Path:
@@ -105,6 +129,7 @@ def _actual_files(root: Path) -> set[str]:
 
 
 def write_distributions(distributions: dict[str, dict[str, bytes]]) -> None:
+    _validate_public_payload(distributions)
     for platform, files in distributions.items():
         root = _distribution_root(platform)
         for relative, content in files.items():
@@ -114,6 +139,7 @@ def write_distributions(distributions: dict[str, dict[str, bytes]]) -> None:
 
 
 def check_distributions(distributions: dict[str, dict[str, bytes]]) -> list[str]:
+    _validate_public_payload(distributions)
     mismatches: list[str] = []
     for platform, files in distributions.items():
         root = _distribution_root(platform)
@@ -145,12 +171,13 @@ def build_release(
     manifest: dict[str, object],
     distributions: dict[str, dict[str, bytes]],
 ) -> dict[str, object]:
+    _validate_public_payload(distributions)
     if output.exists():
         raise FileExistsError(f"output already exists: {output}")
     output.mkdir(parents=True)
     version = manifest["skill"]["version"]
     packages: dict[str, dict[str, object]] = {}
-    for platform in ("skillhub", "meyo", "clawhub", "openai"):
+    for platform in ("skillhub", "meyo", "clawhub", "modelscope", "profy", "openai"):
         filename = f"gq-readiness-free-{platform}-{version}.zip"
         target = output / filename
         files = distributions[platform]

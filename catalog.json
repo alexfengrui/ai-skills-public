@@ -44,6 +44,16 @@
       "path": "distributions/clawhub/gq-readiness-free",
       "release_mode": "manual_seed_then_official_github_action_for_patch_updates"
     },
+    "modelscope": {
+      "campaign": "modelscope-gq-free-v1",
+      "path": "distributions/modelscope/gq-readiness-free",
+      "release_mode": "tagged_zip_then_controlled_platform_publish"
+    },
+    "profy": {
+      "campaign": "profy-gq-free-v1",
+      "path": "distributions/profy/gq-readiness-free",
+      "release_mode": "locked_local_upload_then_tagged_github_import_after_creator_approval"
+    },
     "openai": {
       "campaign": "openai-gq-free-v1",
       "path": "distributions/openai",
