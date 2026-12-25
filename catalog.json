@@ -3,8 +3,8 @@
   "status": "tagged_release_source",
   "repository": {
     "owner": "alexfengrui",
-    "name": "jiuqi-ai-skills",
-    "url": "https://github.com/alexfengrui/jiuqi-ai-skills",
+    "name": "ai-skills-public",
+    "url": "https://github.com/alexfengrui/ai-skills-public",
     "default_branch": "main",
     "release_tag": "gq-readiness-free-v0.1.0",
     "created": true,
