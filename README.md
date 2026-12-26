@@ -1,5 +1,39 @@
 # 九启 AI Skills
 
+**[Read the skill](skills/gq-readiness-free/SKILL.md) · [Offline catalog](docs/index.html) · [License](LICENSE.md)**
+
+The Jiuqi skill directs users to a free high-tech enterprise application readiness self-check. The assessment runs on the external site. Users decide there whether to request a full report or consultation.
+
+九启高企免费自测技能引导用户前往外部页面查看基础结论。用户可在页面上自主选择是否申请完整报告或人工咨询。
+
+## Quick start · 快速使用
+
+Download the repository and open `docs/index.html` in a browser to search offline by name, category or tag. For agent use, choose a tagged release and follow your host’s skill import instructions.
+
+下载仓库后用浏览器打开 `docs/index.html`，即可离线搜索并按分类或标签筛选。导入技能时，请选用固定版本并遵循对应平台的导入说明。
+
+| Path · 路径 | Contents · 内容 |
+| --- | --- |
+| [skills](skills/) | Source instructions and example checks · 技能母版与模拟案例 |
+| [catalog.json](catalog.json) | Platform metadata · 平台元数据 |
+| [distributions](distributions/) | Six generated candidates · 六个平台候选 |
+| [tools](tools/) / [tests](tests/) | Build and validation · 构建与校验 |
+
+Run in a Git checkout with Python 3.10–3.12 and the standard library. 在 Git 工作区使用 Python 标准库执行以下命令。
+
+```sh
+python3 -m tools.validate
+python3 -m tools.generate_catalog --check
+python3 tools/build_distributions.py --check
+python3 -m unittest discover -v
+```
+
+Run `python3 -m tools.generate_catalog` to refresh the viewer. The validator accepts flat YAML with one string per key, including `name` and `description`. Only exact generated copies may repeat a source name.
+
+更新目录请运行 `python3 -m tools.generate_catalog`。技能头部使用扁平 YAML，每行一项字符串，必填名称和描述。仅经校验的生成副本可与源技能同名。
+
+## Release status · 版本状态
+
 状态：`tagged_release_source`。这是“九启高企免费自测”的公开技能源码目录，仓库地址为 <https://github.com/alexfengrui/ai-skills-public>。首个正式版本固定为 `gq-readiness-free-v0.1.0`；未配置平台发布凭据，也未触发任何平台上传或发布。
 
 ## 这套目录解决什么

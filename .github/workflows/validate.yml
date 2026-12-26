@@ -12,11 +12,17 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
+      - run: python3 -m tools.validate
+      - run: python3 -m tools.generate_catalog --check
       - name: Check generated platform directories
         run: python3 tools/build_distributions.py --check
       - name: Run distribution, eval and public boundary tests
