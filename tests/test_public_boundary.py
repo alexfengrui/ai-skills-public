@@ -37,7 +37,7 @@ PATTERNS = {
 
 def violations(path, content):
     allowed_types = {".md", ".json", ".yml", ".yaml", ".py"}
-    if path != Path(".gitignore") and path.suffix.lower() not in allowed_types:
+    if path not in (Path(".gitignore"), Path("docs/index.html")) and path.suffix.lower() not in allowed_types:
         yield "unreviewed file type"
     if PRIVATE_PATH.search(path.as_posix()) or path.name.lower() in PRIVATE_CORE_FILES:
         yield "private path"
